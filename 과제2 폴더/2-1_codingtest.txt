@@ -1,0 +1,20 @@
+#include <string>
+#include <vector>
+
+using namespace std;
+
+int solution(int n, int k) {
+    int answer = 0;
+    
+    int drinkCount = k;
+    int bonusDrink = n / 10;
+    
+    drinkCount = drinkCount - bonusDrink;
+    
+    int foodAnswer = n * 12000;
+    int drinkAnswer = drinkCount * 2000;
+    
+    answer = foodAnswer + drinkAnswer;
+    
+    return answer;
+}

@@ -1,0 +1,50 @@
+#include <string>
+#include <vector>
+
+using namespace std;
+
+int solution(vector<vector<int>> dots) {
+    int answer = 0;
+    
+    int minX = dots[0][0];
+    int maxX = dots[0][0];
+    int minY = dots[0][1];
+    int maxY = dots[0][1];
+    
+    int firstArraySize = dots.size();
+    
+    
+    for(int i = 1; i < firstArraySize; ++i)
+    {
+        int secondArraySize = dots[i].size();
+        
+        for(int j = 0; j < secondArraySize; ++j)
+        {
+            if(j == 0)
+            {
+                int currentX = dots[i][j];
+                
+                if(minX < currentX)
+                    minX = currentX;
+                else if(maxX > currentX)
+                    maxX = currentX;
+            }
+            else
+            {
+                int currentY = dots[i][j];
+                
+                if(minY < currentY)
+                    minY = currentY;
+                else if(maxY > currentY)
+                    maxY = currentY;
+            }
+        }
+    }
+    
+    int xLength = maxX - minX;
+    int yLength = maxY - minY;
+    
+    answer = xLength * yLength;
+    
+    return answer;
+}

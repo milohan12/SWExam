@@ -1,0 +1,24 @@
+#include <string>
+#include <vector>
+
+using namespace std;
+
+int solution(vector<vector<int>> board, int k) {
+    int answer = 0;
+    
+    int firstArraySize = board.size();
+    
+    for(int i = 0; i < firstArraySize; ++i)
+    {
+        int secondArraySize = board[i].size();
+        
+        for(int j = 0; j < secondArraySize; ++j)
+        {
+            if(i + j <= k)
+                answer += board[i][j];
+        }
+        
+        
+    }
+    return answer;
+}

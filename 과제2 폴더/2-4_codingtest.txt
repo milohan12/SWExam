@@ -1,0 +1,33 @@
+#include <string>
+#include <vector>
+
+using namespace std;
+
+void Action_ArrayElementTrue(vector<int>* arr, int inputElement)
+{
+    int loopCount = inputElement * 2;
+    
+    for(int i = 0; i < loopCount; ++i)
+        arr->push_back(inputElement);
+}
+
+void Action_ArrayElementFalse(vector<int>* arr, int inputElement)
+{
+    int loopCount = inputElement;
+    
+    for(int i = 0; i < loopCount; ++i)
+        arr->pop_back();
+}
+vector<int> solution(vector<int> arr, vector<bool> flag) {
+    vector<int> answer;
+    
+    for(int i = 0; i < flag.size(); ++i)
+    {
+        if(flag[i])
+            Action_ArrayElementTrue(&answer, arr[i]);
+        else
+            Action_ArrayElementFalse(&answer, arr[i]);
+    }
+    
+    return answer;
+}
